@@ -30,6 +30,8 @@ def pt2(counter: defaultdict) -> int:
 
 
 def run(part: str, prod: bool = False) -> None:
+    print('-------------------------')
+    print('Day 01:')
     counter = parse_input(prod)
     if part != 'pt2':
         print(pt1(counter))
