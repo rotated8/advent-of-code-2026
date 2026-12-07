@@ -25,6 +25,13 @@ def main() -> None:
         default='both',
         choices=['both', 'pt1', 'pt2'],
     )
+    parser.add_argument(
+        '--example',
+        help='Run with the example input, or the offical one',
+        action='store_false',
+        default=True,
+        dest='prod',
+    )
     args = parser.parse_args()
 
     # Import the appropriate days, run the appropriate parts
@@ -32,7 +39,7 @@ def main() -> None:
     if args.day == 'all':
         for day in days:
             day_module = importlib.import_module('advent_of_code_2026.' + day)
-            day_module.run(args.part)
+            day_module.run(args.part, args.prod)
     else:
         day_module = importlib.import_module('advent_of_code_2026.' + args.day)
-        day_module.run(args.part)
+        day_module.run(args.part, args.prod)
