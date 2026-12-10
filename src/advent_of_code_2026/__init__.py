@@ -15,9 +15,7 @@ def main() -> None:
         prog='Advent of Code 2026',
         description='Manages the solutions for Advent of Code 2026 issues',
     )
-    parser.add_argument(
-        'day', help='Pick a specific day to run', nargs='?', default='all', choices=days
-    )
+    parser.add_argument('day', help='Pick a specific day to run', nargs='?', default='all', choices=days)
     parser.add_argument(
         'part',
         help='Pick a specific part for the given day to run',
