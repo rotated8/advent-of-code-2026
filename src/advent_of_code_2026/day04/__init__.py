@@ -8,11 +8,17 @@ def pt1(barcodes: list) -> int:
 
 
 def minimum_barcode(barcode: str) -> str:
-    min_chars = set(barcode)
-    min_chars.discard('?')
-    min_sub_len = max(len(min_chars), 1)
+    stripped = barcode.rstrip('?')
+    if len(stripped) == 0:
+        return '?'  # Barcode was all '?'s
 
-    length = len(barcode)
+    min_chars = set(stripped)
+    min_chars.discard('?')
+    if len(min_chars) == 1:
+        return min_chars.pop()  # Barcode was all '?'s and one instruction
+
+    min_sub_len = max(len(min_chars), 1)
+    length = len(stripped)
     indexable_barcode = 2 * barcode
 
     for sub_len in range(min_sub_len, length):
@@ -21,25 +27,6 @@ def minimum_barcode(barcode: str) -> str:
             shortcode = validate_shortcode(barcode, try_code)
             if shortcode is not None:
                 return shortcode
-
-    return barcode
-
-
-def normalize(barcode: str) -> str:
-    no_leading = barcode.lstrip('?')
-    stripped = no_leading.rstrip('?')
-    left_correction = len(no_leading) - len(barcode)
-
-    # If the barcode is all unknown, leave one '?'.
-    if len(stripped) == 0:
-        left_correction = 0
-        stripped = '?'
-
-    # Apply correction for leading '?'s. Correction is negative from above!
-    if left_correction < 0:
-        left_correction = left_correction % (-1 * len(stripped))
-        untwisted = stripped[left_correction:] + stripped[:left_correction]
-        return untwisted
 
     return stripped
 
