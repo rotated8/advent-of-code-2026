@@ -49,8 +49,8 @@ def validate_shortcode(original: str, shortcode: str) -> str:
 
 
 def pt2(barcodes: list) -> int:
-    # TODO
-    return 0
+    long_barcode = ''.join(barcodes)
+    return len(minimum_barcode(long_barcode))
 
 
 def run(part: str = 'both', prod: bool = False) -> None:
